@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-24.04 ]
+        os: [ ubuntu-26.04 ]
         api: [ 34 ]
         abi: [ x86_64 ]
         emulatorApi: [ 14 ]
@@ -55,7 +55,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: 17
-      - uses: gradle/actions/wrapper-validation@v6.4.0
+      - uses: gradle/actions/wrapper-validation@v6.4.1
       - name: Install Android SDK
         uses: hannesa2/action-android/install-sdk@0.18.1
       - name: Android Emulator test
@@ -90,10 +90,8 @@ jobs:
       - name: Compare screenshots
         if: ${{ always() }}
         env:
-          CLASSIC_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLASSIC_TOKEN: ${{ secrets.CLASSIC_TOKEN }}
           emulatorApi: ${{ matrix.emulatorApi }}
-          SCREENSHOT_USER: ${{ secrets.SCREENSHOT_USER }}
-          SCREENSHOT_PASSWORD: ${{ secrets.SCREENSHOT_PASSWORD }}
         run: |
           ls -ls extendedSample/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected
           cp extendedSample/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator\(AVD\)\ -\ ${{ matrix.emulatorApi }}/* screenshotsToCompare${{ matrix.emulatorApi }}
@@ -121,7 +119,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-22.04 ]
+        os: [ ubuntu-26.04 ]
     steps:
       - uses: actions/checkout@v7
         with:
